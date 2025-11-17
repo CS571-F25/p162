@@ -2,7 +2,7 @@
   max-width: 1280px;
   margin: 0 auto;
   padding: 2rem;
-  text-align: center;
+  text-align: left;
 }
 
 .logo {
@@ -33,10 +33,20 @@
   }
 }
 
-.card {
-  padding: 2em;
-}
+.card { padding: 1.25rem; }
+
+.page-header { margin-bottom: 1rem; }
+.page-section { margin-top: 1rem; }
 
 .read-the-docs {
   color: #888;
+}
+
+body[data-bs-theme='dark'] {
+  color-scheme: dark;
+}
+
+.focus-ring:focus {
+  outline: 2px solid #0d6efd;
+  outline-offset: 2px;
 }

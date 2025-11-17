@@ -1,16 +1,62 @@
-# React + Vite
+# FitFlow – Daily Wellness Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+FitFlow helps users build healthier routines by logging exercise, hydration, and meditation. It includes goal setting, streaks, charts, and a11y-first design.
 
-Currently, two official plugins are available:
+## Getting Started
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+1) Install dependencies:
 
-## React Compiler
+```bash
+npm i
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+2) Run locally:
 
-## Expanding the ESLint configuration
+```bash
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+3) Build for GitHub Pages (outputs to `docs/`):
+
+```bash
+npm run build
+```
+
+## Deployment (GitHub Pages)
+
+- Ensure the repo name is `p162` and publish via GitHub Pages with source set to `docs/`.
+- Vite base is configured to `/p162/` and uses `HashRouter` for reliable routing on Pages.
+- Live URL: `https://<your-github-username>.github.io/p162/`
+
+## Tech
+
+- React + Vite
+- React Router (hash-based)
+- React Bootstrap
+- Chart.js via react-chartjs-2
+- LocalStorage persistence
+
+## Accessibility
+
+- Logical heading order (no skipped levels within pages)
+- All inputs have associated labels and help text where needed
+- Keyboard navigable forms and controls
+- Color contrast via Bootstrap theming (light/dark) targeting WCAG AA
+
+## Project Structure (high level)
+
+- `src/components/` reusable UI (navbar, forms, charts, etc.)
+- `src/pages/` route pages: Dashboard, Log, Goals, Settings
+- `src/utils/storage.js` localStorage helpers
+- `src/context/ThemeContext.jsx` theme provider (light/dark)
+
+## Features Checklist
+
+- Navbar with primary navigation
+- 4 pages with routing
+- 12+ components used across pages
+- Goal cards, streak badge, progress summary
+- Hydration, exercise, meditation logging forms
+- Progress charts
+- Theme toggle (light/dark)
+
