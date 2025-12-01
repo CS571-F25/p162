@@ -2,7 +2,7 @@ import { Button, ButtonGroup } from 'react-bootstrap';
 import { useData } from '../context/DataContext';
 
 export default function DataTools() {
-    const { logs } = useData()
+    const { logs, clearLogs } = useData()
     function exportCSV() {
         const headers = ['id','type','amount','minutes','date']
         const rows = logs.map(l => [l.id, l.type, l.amount ?? '', l.minutes ?? '', l.date])
@@ -17,8 +17,7 @@ export default function DataTools() {
     }
     function resetAll() {
         if (!confirm('This will delete all logs. Continue?')) return
-        localStorage.removeItem('fitflow_logs')
-        window.location.reload()
+        clearLogs()
     }
     return <div className="my-3" role="region" aria-label="Data tools">
         <ButtonGroup>

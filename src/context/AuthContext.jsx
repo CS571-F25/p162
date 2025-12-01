@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 
 const USERS_KEY = 'fitflow_users'
 const SESSION_KEY = 'fitflow_current_user'
@@ -19,7 +19,7 @@ function saveSession(user) {
     else localStorage.removeItem(SESSION_KEY)
 }
 
-const AuthContext = createContext({ user: null, signIn: () => {}, signUp: () => {}, signOut: () => {} })
+const AuthContext = createContext({ user: null, signIn: () => {}, signUp: () => {}, signOut: () => {}, updateProfile: () => {} })
 
 export function AuthProvider({ children }) {
     const [users, setUsers] = useState(loadUsers())
@@ -46,13 +46,25 @@ export function AuthProvider({ children }) {
 
     function signOut() { setUser(null) }
 
-    const value = useMemo(() => ({ user, signIn, signUp, signOut }), [user])
+    function updateProfile(updates = {}) {
+        if (!user) return
+        const key = user.email
+        setUsers(prev => {
+            const existing = prev[key] || { id: key, email: key, name: '' }
+            const nextUser = { ...existing, ...updates }
+            return { ...prev, [key]: nextUser }
+        })
+        setUser(prev => prev ? { ...prev, ...updates } : prev)
+    }
+
+    const value = { user, signIn, signUp, signOut, updateProfile }
     return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
 
 export function useAuth() {
     return useContext(AuthContext)
 }
+
 
 
 

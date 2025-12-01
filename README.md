@@ -59,4 +59,7 @@ npm run build
 - Hydration, exercise, meditation logging forms
 - Progress charts
 - Theme toggle (light/dark)
+- Personalized hero, stats grid, focus card, wellness tips
+- Activity filters with CSV export and data reset tools
+- Profile + notification preferences with persistent settings
 
